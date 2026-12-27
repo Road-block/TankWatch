@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: TankWatch
+## Notes: Zeigt alle Tanks der Gruppe als schlanke Leiste mit Buffs und Debuffs.
+## Author: KieReich
+## Version: 1.2.0
+## SavedVariablesPerCharacter: TankWatchDB
+
+# Hinweis: Die Interface-Zahl oben muss zum Client passen.
+# Ingame pruefen mit:  /dump select(4, GetBuildInfo())
+# Zeigt der Befehl eine andere Zahl als 16001, diese hier eintragen.
+
+Core.lua
+Auras.lua
+Frames.lua
+Menu.lua
+Config.lua
