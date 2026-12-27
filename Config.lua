@@ -20,6 +20,7 @@
 -----------------------------------------------------------------------------]]
 
 local _, TW = ...
+local Loc = TW.Loc
 
 local FONT = STANDARD_TEXT_FONT
 
@@ -273,57 +274,57 @@ end
 -- Reiter
 -------------------------------------------------------------------------------
 local function BuildGeneral(panel)
-    AddSlider(panel, "Gesamtgröße", "scale", TW.LIMITS.scale[1], TW.LIMITS.scale[2], 0.05, AsPercent)
-    AddSlider(panel, "Breite", "width", TW.LIMITS.width[1], TW.LIMITS.width[2], 5, AsPixels)
-    AddCheck(panel, "Menübalken ausblenden (fixieren)", "locked")
-    AddCheck(panel, "Tank außer Reichweite abdunkeln", "rangeFade")
+    AddSlider(panel, Loc["Gesamtgröße"], "scale", TW.LIMITS.scale[1], TW.LIMITS.scale[2], 0.05, AsPercent)
+    AddSlider(panel, Loc["Breite"], "width", TW.LIMITS.width[1], TW.LIMITS.width[2], 5, AsPixels)
+    AddCheck(panel, Loc["Menübalken ausblenden (fixieren)"], "locked")
+    AddCheck(panel, Loc["Tank außer Reichweite abdunkeln"], "rangeFade")
     panel.cursor = panel.cursor + 6
     AddButtonRow(panel,
-        "Position zurücksetzen", function()
+        Loc["Position zurücksetzen"], function()
             TW:ResetPosition()
-            TW:Print("Position und Größe zurückgesetzt.")
+            TW:Print(Loc["Position und Größe zurückgesetzt."])
         end,
-        "Alles zurücksetzen", function()
+        Loc["Alles zurücksetzen"], function()
             TW:ResetAll()
-            TW:Print("Alle Einstellungen zurückgesetzt. Die manuelle Tankliste bleibt erhalten.")
+            TW:Print(Loc["Alle Einstellungen zurückgesetzt. Die manuelle Tankliste bleibt erhalten."])
         end)
-    AddHint(panel, "Verschieben: den Menübalken über der Leiste ziehen. Ist er ausgeblendet, das Häkchen bei \"fixieren\" entfernen.", 24)
+    AddHint(panel, Loc["Verschieben: den Menübalken über der Leiste ziehen. Ist er ausgeblendet, das Häkchen bei \"fixieren\" entfernen."], 24)
 end
 
 local function BuildHealth(panel)
-    AddChoice(panel, "Lebenstext", "hpFormat", {
-        { "percent", "Prozent" },
-        { "curmax",  "Akt. / Max" },
-        { "both",    "Beides" },
-        { "deficit", "Defizit" },
+    AddChoice(panel, Loc["Lebenstext"], "hpFormat", {
+        { "percent", Loc["Prozent"] },
+        { "curmax",  Loc["Akt. / Max"] },
+        { "both",    Loc["Beides"] },
+        { "deficit", Loc["Defizit"] },
     })
-    AddCheck(panel, "Zahlen kürzen (10,2k statt 10.234)", "abbreviate")
-    AddHint(panel, "\"Beides\" braucht Platz. Wird der Name abgeschnitten, unter Allgemein die Breite erhöhen.", 24)
-    AddChoice(panel, "Balkenfarbe", "barColor", {
-        { "green",  "Grün" },
-        { "class",  "Klassenfarbe" },
-        { "health", "Nach Leben" },
+    AddCheck(panel, Loc["Zahlen kürzen (10,2k statt 10.234)"], "abbreviate")
+    AddHint(panel, Loc["\"Beides\" braucht Platz. Wird der Name abgeschnitten, unter Allgemein die Breite erhöhen."], 24)
+    AddChoice(panel, Loc["Balkenfarbe"], "barColor", {
+        { "green",  Loc["Grün"] },
+        { "class",  Loc["Klassenfarbe"] },
+        { "health", Loc["Nach Leben"] },
     })
-    AddHint(panel, "\"Nach Leben\": Grün bei vollem Leben, über Gelb zu Rot.", 12)
+    AddHint(panel, Loc["\"Nach Leben\": Grün bei vollem Leben, über Gelb zu Rot."], 12)
 end
 
 local function BuildAuras(panel)
-    AddSlider(panel, "Debuff-Größe", "debuffSize", TW.LIMITS.debuffSize[1], TW.LIMITS.debuffSize[2], 1, AsPixels)
-    AddSlider(panel, "Debuffs (Anzahl)", "maxDebuffs", TW.LIMITS.maxDebuffs[1], TW.LIMITS.maxDebuffs[2], 1, AsCount)
-    AddSlider(panel, "Buff-Größe", "buffSize", TW.LIMITS.buffSize[1], TW.LIMITS.buffSize[2], 1, AsPixels)
-    AddSlider(panel, "Buffs (Anzahl)", "maxBuffs", TW.LIMITS.maxBuffs[1], TW.LIMITS.maxBuffs[2], 1, AsCount)
-    AddCheck(panel, "Buffs anzeigen", "showBuffs")
-    AddCheck(panel, "Nur Debuffs, die ich bannen kann", "dispelOnly")
-    AddCheck(panel, "Nur meine eigenen Buffs", "ownBuffsOnly")
-    AddHint(panel, "Jede Art bleibt in einer Reihe: Es erscheinen höchstens so viele Icons, wie in die Breite passen.", 24)
+    AddSlider(panel, Loc["Debuff-Größe"], "debuffSize", TW.LIMITS.debuffSize[1], TW.LIMITS.debuffSize[2], 1, AsPixels)
+    AddSlider(panel, Loc["Debuffs (Anzahl)"], "maxDebuffs", TW.LIMITS.maxDebuffs[1], TW.LIMITS.maxDebuffs[2], 1, AsCount)
+    AddSlider(panel, Loc["Buff-Größe"], "buffSize", TW.LIMITS.buffSize[1], TW.LIMITS.buffSize[2], 1, AsPixels)
+    AddSlider(panel, Loc["Buffs (Anzahl)"], "maxBuffs", TW.LIMITS.maxBuffs[1], TW.LIMITS.maxBuffs[2], 1, AsCount)
+    AddCheck(panel, Loc["Buffs anzeigen"], "showBuffs")
+    AddCheck(panel, Loc["Nur Debuffs, die ich bannen kann"], "dispelOnly")
+    AddCheck(panel, Loc["Nur meine eigenen Buffs"], "ownBuffsOnly")
+    AddHint(panel, Loc["Jede Art bleibt in einer Reihe: Es erscheinen höchstens so viele Icons, wie in die Breite passen."], 24)
 end
 
 local function BuildTanks(panel)
-    AddHeading(panel, "Automatisch erkennen")
-    AddCheck(panel, "Raid-Zuweisung \"Main Tank\"", "useMainTank")
-    AddCheck(panel, "Gruppenrolle Tank", "useRole")
+    AddHeading(panel, Loc["Automatisch erkennen"])
+    AddCheck(panel, Loc["Raid-Zuweisung \"Main Tank\""], "useMainTank")
+    AddCheck(panel, Loc["Gruppenrolle Tank"], "useRole")
     panel.cursor = panel.cursor + 6
-    AddHeading(panel, "Manuell hinzugefügt")
+    AddHeading(panel, Loc["Manuell hinzugefügt"])
 
     -- Liste der manuellen Namen mit je einem Knopf zum Entfernen.
     local list = CreateFrame("Frame", nil, panel)
@@ -334,7 +335,7 @@ local function BuildTanks(panel)
     empty:SetPoint("TOPLEFT", list, "TOPLEFT", 0, -3)
     empty:SetWidth(CONTENT_WIDTH)
     empty:SetWordWrap(true)
-    empty:SetText("Noch niemand. Tank anvisieren und \"Ziel hinzufügen\" klicken. Solo testen: sich selbst anvisieren.")
+    empty:SetText(Loc["Noch niemand. Tank anvisieren und \"Ziel hinzufügen\" klicken. Solo testen: sich selbst anvisieren."])
 
     local rows = {}
     for index = 1, MANUAL_ROWS do
@@ -366,7 +367,7 @@ local function BuildTanks(panel)
             if entry and index == MANUAL_ROWS and #names > MANUAL_ROWS then
                 -- Letzte Zeile zeigt an, dass es weitere Eintraege gibt.
                 row.entry = nil
-                row.name:SetText(("... und %d weitere (/tw remove Name)"):format(#names - MANUAL_ROWS + 1))
+                row.name:SetText((Loc["... und %d weitere (/tw remove Name)"]):format(#names - MANUAL_ROWS + 1))
                 row.remove:Hide()
                 row:Show()
             elseif entry then
@@ -381,28 +382,28 @@ local function BuildTanks(panel)
     controls[#controls + 1] = list
 
     AddButtonRow(panel,
-        "Ziel hinzufügen", function() TW:AddManual() end,
-        "Liste leeren", function() TW:ClearManual() end)
+        Loc["Ziel hinzufügen"], function() TW:AddManual() end,
+        Loc["Liste leeren"], function() TW:ClearManual() end)
 end
 
 local function BuildExtras(panel)
-    AddCheck(panel, "Ressourcenbalken (Wut / Mana) unter dem Leben", "showPower")
+    AddCheck(panel, Loc["Ressourcenbalken (Wut / Mana) unter dem Leben"], "showPower")
     panel.cursor = panel.cursor + 6
-    AddCheck(panel, "Ziel des Tanks anzeigen (rechts neben der Leiste)", "showTarget")
-    AddSlider(panel, "Breite des Ziel-Frames", "targetWidth", TW.LIMITS.targetWidth[1], TW.LIMITS.targetWidth[2], 5, AsPixels)
+    AddCheck(panel, Loc["Ziel des Tanks anzeigen (rechts neben der Leiste)"], "showTarget")
+    AddSlider(panel, Loc["Breite des Ziel-Frames"], "targetWidth", TW.LIMITS.targetWidth[1], TW.LIMITS.targetWidth[2], 5, AsPixels)
     panel.cursor = panel.cursor + 6
-    AddCheck(panel, "Große Verteidigungs-Cooldowns (links neben der Leiste)", "showDefensives")
-    AddSlider(panel, "Größe der Verteidigungs-Icons", "defSize", TW.LIMITS.defSize[1], TW.LIMITS.defSize[2], 1, AsPixels)
-    AddHint(panel, "Welche Zauber als großer Verteidigungs-Cooldown zählen, legt das Spiel fest. Gezeigt werden eigene des Tanks und Schutzzauber, die andere auf ihn wirken.", 36)
-    AddHint(panel, "Das Ziel-Frame ist eine reine Anzeige und nicht anklickbar.", 12)
+    AddCheck(panel, Loc["Große Verteidigungs-Cooldowns (links neben der Leiste)"], "showDefensives")
+    AddSlider(panel, Loc["Größe der Verteidigungs-Icons"], "defSize", TW.LIMITS.defSize[1], TW.LIMITS.defSize[2], 1, AsPixels)
+    AddHint(panel, Loc["Welche Zauber als großer Verteidigungs-Cooldown zählen, legt das Spiel fest. Gezeigt werden eigene des Tanks und Schutzzauber, die andere auf ihn wirken."], 36)
+    AddHint(panel, Loc["Das Ziel-Frame ist eine reine Anzeige und nicht anklickbar."], 12)
 end
 
 local TAB_DEFINITIONS = {
-    { "Allgemein", BuildGeneral },
-    { "Leben",     BuildHealth },
-    { "Auren",     BuildAuras },
-    { "Tanks",     BuildTanks },
-    { "Extras",    BuildExtras },
+    { Loc["Allgemein"], BuildGeneral },
+    { Loc["Leben"],     BuildHealth },
+    { Loc["Auren"],     BuildAuras },
+    { Loc["Tanks"],     BuildTanks },
+    { Loc["Extras"],    BuildExtras },
 }
 
 local function ShowTab(index)
@@ -445,7 +446,7 @@ local function BuildWindow()
 
     local subtitle = NewText(window, 11, MUTED)
     subtitle:SetPoint("LEFT", title, "RIGHT", 8, 0)
-    subtitle:SetText("Einstellungen")
+    subtitle:SetText(Loc["Einstellungen"])
 
     local close = NewButton(window, "x", 20, 20, function() window:Hide() end)
     close:SetPoint("TOPRIGHT", window, "TOPRIGHT", -8, -8)
@@ -468,7 +469,7 @@ local function BuildWindow()
 
     local footer = NewText(window, 10, MUTED)
     footer:SetPoint("BOTTOMLEFT", window, "BOTTOMLEFT", PADDING, 10)
-    footer:SetText("Im Kampf: Größen und Layout werden erst danach übernommen.")
+    footer:SetText(Loc["Im Kampf: Größen und Layout werden erst danach übernommen."])
 
     ShowTab(1)
 end

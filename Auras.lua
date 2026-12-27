@@ -22,6 +22,7 @@
 -----------------------------------------------------------------------------]]
 
 local _, TW = ...
+local Loc = TW.Loc
 local L = TW.L
 
 local Auras = {}
@@ -52,7 +53,7 @@ local warned = false
 local function WarnOnce(reason)
     if not warned then
         warned = true
-        TW:Print("Buff-/Debuff-Leiste nicht verfügbar: " .. tostring(reason))
+        TW:Print(Loc["Buff-/Debuff-Leiste nicht verfügbar: "] .. tostring(reason))
     end
 end
 
@@ -224,7 +225,7 @@ function Auras:Attach(unitButton)
     local ok, container = pcall(CreateFrame, "AuraContainer", nil, unitButton, "CustomAuraContainerTemplate")
     if not ok or not container then
         unitButton.auraFailed = true
-        WarnOnce("Der Client kennt keinen AuraContainer.")
+        WarnOnce(Loc["Der Client kennt keinen AuraContainer."])
         return
     end
 
@@ -301,7 +302,7 @@ function Auras:AttachDefensives(unitButton)
     })
     if (not okBig or not okExt) and not defensivesWarned then
         defensivesWarned = true
-        TW:Print("Große Verteidigungs-Icons nicht (vollständig) verfügbar: " .. tostring(errBig or errExt))
+        TW:Print(Loc["Große Verteidigungs-Icons nicht (vollständig) verfügbar: "] .. tostring(errBig or errExt))
     end
 
     unitButton.defContainer = container

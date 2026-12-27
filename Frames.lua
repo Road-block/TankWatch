@@ -20,6 +20,7 @@
 -----------------------------------------------------------------------------]]
 
 local _, TW = ...
+local Loc = TW.Loc
 local L = TW.L
 local issecret = TW.issecret
 
@@ -219,7 +220,7 @@ local function UpdateStatus(button)
     if not issecret(connected) and connected == false then
         word = "OFFLINE"
     elseif not issecret(dead) and dead then
-        word = (not issecret(ghost) and ghost) and "GEIST" or "TOT"
+        word = (not issecret(ghost) and ghost) and Loc["GEIST"] or Loc["TOT"]
     end
 
     button.inactive = word ~= nil

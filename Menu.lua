@@ -18,6 +18,7 @@
 -----------------------------------------------------------------------------]]
 
 local _, TW = ...
+local Loc = TW.Loc
 local L = TW.L
 
 local FONT = STANDARD_TEXT_FONT
@@ -31,7 +32,7 @@ local dragging = false
 -------------------------------------------------------------------------------
 local function StartDragging()
     if InCombatLockdown() then
-        TW:Print("Verschieben geht nur außerhalb des Kampfes.")
+        TW:Print(Loc["Verschieben geht nur außerhalb des Kampfes."])
         return
     end
     dragging = true
@@ -132,8 +133,8 @@ function TW:BuildMenu()
     handle:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText("TankWatch", 1, 0.82, 0)
-        GameTooltip:AddLine("Ziehen: verschieben", 1, 1, 1)
-        GameTooltip:AddLine("Mausrad oder - / +: kleiner, größer", 1, 1, 1)
+        GameTooltip:AddLine(Loc["Ziehen: verschieben"], 1, 1, 1)
+        GameTooltip:AddLine(Loc["Mausrad oder - / +: kleiner, größer"], 1, 1, 1)
         GameTooltip:Show()
     end)
     handle:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -154,21 +155,21 @@ function TW:BuildMenu()
     title:SetText("TankWatch")
 
     -- Von rechts nach links: [Fix] [Menü] [+] [-]
-    local lockButton = MakeButton(handle, "Fix", 28, "Fixieren und Balken ausblenden (/tw unlock holt ihn zurück)", function()
+    local lockButton = MakeButton(handle, Loc["Fix"], 28, Loc["Fixieren und Balken ausblenden (/tw unlock holt ihn zurück)"], function()
         TW:SetLocked(true)
-        TW:Print("Fixiert. Mit /tw unlock wieder verschieben, mit /tw die Einstellungen öffnen.")
+        TW:Print(Loc["Fixiert. Mit /tw unlock wieder verschieben, mit /tw die Einstellungen öffnen."])
     end)
     lockButton:SetPoint("RIGHT", handle, "RIGHT", -3, 0)
 
-    local menuButton = MakeButton(handle, "Menü", 36, "Einstellungen öffnen (auch /tw)", function()
+    local menuButton = MakeButton(handle, Loc["Menü"], 36, Loc["Einstellungen öffnen (auch /tw)"], function()
         TW:ToggleConfig()
     end)
     menuButton:SetPoint("RIGHT", lockButton, "LEFT", -3, 0)
 
-    local plusButton = MakeButton(handle, "+", 16, "Größer", function() TW:StepScale(1) end)
+    local plusButton = MakeButton(handle, "+", 16, Loc["Größer"], function() TW:StepScale(1) end)
     plusButton:SetPoint("RIGHT", menuButton, "LEFT", -6, 0)
 
-    local minusButton = MakeButton(handle, "-", 16, "Kleiner", function() TW:StepScale(-1) end)
+    local minusButton = MakeButton(handle, "-", 16, Loc["Kleiner"], function() TW:StepScale(-1) end)
     minusButton:SetPoint("RIGHT", plusButton, "LEFT", -2, 0)
 
     -- Platzhalter: zeigt beim Platzieren, wo der erste Tank erscheint.
@@ -186,7 +187,7 @@ function TW:BuildMenu()
     ghostText:SetFont(FONT, 10, "")
     ghostText:SetPoint("CENTER", ghost, "CENTER", 0, 0)
     ghostText:SetTextColor(1, 1, 1, 0.45)
-    ghostText:SetText("Hier erscheinen die Tanks")
+    ghostText:SetText(Loc["Hier erscheinen die Tanks"])
 
     self.handle = handle
 end

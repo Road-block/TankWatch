@@ -15,6 +15,7 @@
 -----------------------------------------------------------------------------]]
 
 local ADDON, TW = ...
+local Loc = TW.Loc
 _G.TankWatch = TW
 
 -------------------------------------------------------------------------------
@@ -184,7 +185,7 @@ function TW:AfterCombat(key, fn, silent)
     queue[key] = fn
     if not silent and not queueWarned then
         queueWarned = true
-        self:Print("Im Kampf gesperrt. Die Änderung wird nach dem Kampf übernommen.")
+        self:Print(Loc["Im Kampf gesperrt. Die Änderung wird nach dem Kampf übernommen."])
     end
     return false
 end
@@ -335,20 +336,20 @@ end
 function TW:AddManual()
     local exists, isPlayer = UnitExists("target"), UnitIsPlayer("target")
     if issecret(exists) or issecret(isPlayer) then
-        self:Print("Das Ziel ist gerade nicht lesbar (Kampf). Bitte außerhalb des Kampfes wiederholen.")
+        self:Print(Loc["Das Ziel ist gerade nicht lesbar (Kampf). Bitte außerhalb des Kampfes wiederholen."])
         return
     end
     if not exists or not isPlayer then
-        self:Print("Kein Spieler im Ziel. Erst den Tank anvisieren, dann hinzufügen.")
+        self:Print(Loc["Kein Spieler im Ziel. Erst den Tank anvisieren, dann hinzufügen."])
         return
     end
     local name = self:GetListName("target")
     if not name then
-        self:Print("Der Name des Ziels ist gerade nicht lesbar (Kampf). Bitte außerhalb des Kampfes wiederholen.")
+        self:Print(Loc["Der Name des Ziels ist gerade nicht lesbar (Kampf). Bitte außerhalb des Kampfes wiederholen."])
         return
     end
     if FindManual(name) then
-        self:Print(name .. " steht schon auf der Liste.")
+        self:Print(name .. Loc[" steht schon auf der Liste."])
         return
     end
     table.insert(self.db.manual, name)
@@ -361,9 +362,9 @@ function TW:AddManual()
         end
     end
     if listed then
-        self:Print(name .. " hinzugefügt. Angezeigt wird er, sobald er in deiner Gruppe ist.")
+        self:Print(name .. Loc[" hinzugefügt. Angezeigt wird er, sobald er in deiner Gruppe ist."])
     else
-        self:Print(name .. " hinzugefügt. Er wird bereits über Zuweisung oder Rolle angezeigt.")
+        self:Print(name .. Loc[" hinzugefügt. Er wird bereits über Zuweisung oder Rolle angezeigt."])
     end
     self:ApplySources()
     self:RefreshConfig()
@@ -378,7 +379,7 @@ function TW:RemoveManual(arg)
         end
     end
     if not name then
-        self:Print("Kein Ziel und kein Name angegeben. Beispiel: /tw remove Name")
+        self:Print(Loc["Kein Ziel und kein Name angegeben. Beispiel: /tw remove Name"])
         return
     end
     local index = FindManual(name)
@@ -393,18 +394,18 @@ function TW:RemoveManual(arg)
         end
     end
     if not index then
-        self:Print(name .. " steht nicht auf der manuellen Liste.")
+        self:Print(name .. Loc[" steht nicht auf der manuellen Liste."])
         return
     end
     table.remove(self.db.manual, index)
-    self:Print(name .. " entfernt.")
+    self:Print(name .. Loc[" entfernt."])
     self:ApplySources()
     self:RefreshConfig()
 end
 
 function TW:ClearManual()
     wipe(self.db.manual)
-    self:Print("Manuelle Tankliste geleert.")
+    self:Print(Loc["Manuelle Tankliste geleert."])
     self:ApplySources()
     self:RefreshConfig()
 end
@@ -448,25 +449,25 @@ end
 -- Slash-Befehle
 -------------------------------------------------------------------------------
 local function PrintHelp()
-    TW:Print("Befehle:")
-    TW:Print("  /tw          – Einstellungen öffnen oder schließen")
-    TW:Print("  /tw unlock   – Menübalken zeigen (verschieben, kleiner, größer)")
-    TW:Print("  /tw lock     – fixieren und Menübalken ausblenden")
-    TW:Print("  /tw +  /tw - – größer / kleiner   (/tw scale 1.2 = fester Wert)")
-    TW:Print("  /tw add      – aktuelles Ziel als Tank hinzufügen")
-    TW:Print("  /tw remove   – Ziel (oder /tw remove Name) entfernen")
-    TW:Print("  /tw clear    – manuelle Liste leeren")
-    TW:Print("  /tw mt       – Quelle Raid-Zuweisung Main Tank an/aus")
-    TW:Print("  /tw role     – Quelle Gruppenrolle Tank an/aus")
-    TW:Print("  /tw reset    – Position und Größe zurücksetzen")
+    TW:Print(Loc["Befehle:"])
+    TW:Print(Loc["  /tw          – Einstellungen öffnen oder schließen"])
+    TW:Print(Loc["  /tw unlock   – Menübalken zeigen (verschieben, kleiner, größer)"])
+    TW:Print(Loc["  /tw lock     – fixieren und Menübalken ausblenden"])
+    TW:Print(Loc["  /tw +  /tw - – größer / kleiner   (/tw scale 1.2 = fester Wert)"])
+    TW:Print(Loc["  /tw add      – aktuelles Ziel als Tank hinzufügen"])
+    TW:Print(Loc["  /tw remove   – Ziel (oder /tw remove Name) entfernen"])
+    TW:Print(Loc["  /tw clear    – manuelle Liste leeren"])
+    TW:Print(Loc["  /tw mt       – Quelle Raid-Zuweisung Main Tank an/aus"])
+    TW:Print(Loc["  /tw role     – Quelle Gruppenrolle Tank an/aus"])
+    TW:Print(Loc["  /tw reset    – Position und Größe zurücksetzen"])
 end
 
 local function OnOff(flag)
-    return flag and "|cff40ff40an|r" or "|cffff4040aus|r"
+    return flag and Loc["|cff40ff40an|r"] or Loc["|cffff4040aus|r"]
 end
 
 local function PrintScale()
-    TW:Print(("Größe: %d %%"):format(math.floor(TW.db.scale * 100 + 0.5)))
+    TW:Print((Loc["Größe: %d %%"]):format(math.floor(TW.db.scale * 100 + 0.5)))
 end
 
 SLASH_TANKWATCH1 = "/tw"
@@ -485,10 +486,10 @@ SlashCmdList["TANKWATCH"] = function(input)
         PrintHelp()
     elseif command == "unlock" or command == "move" then
         TW:SetLocked(false)
-        TW:Print("Entsperrt. Balken oben ziehen zum Verschieben, - und + für die Größe.")
+        TW:Print(Loc["Entsperrt. Balken oben ziehen zum Verschieben, - und + für die Größe."])
     elseif command == "lock" then
         TW:SetLocked(true)
-        TW:Print("Fixiert.")
+        TW:Print(Loc["Fixiert."])
     elseif command == "+" or command == "bigger" or command == "größer" or command == "groesser" then
         TW:StepScale(1)
         PrintScale()
@@ -504,7 +505,7 @@ SlashCmdList["TANKWATCH"] = function(input)
             TW:SetScale(value)
             PrintScale()
         else
-            TW:Print("Beispiel: /tw scale 1.2   (erlaubt 0.6 bis 2.0)")
+            TW:Print(Loc["Beispiel: /tw scale 1.2   (erlaubt 0.6 bis 2.0)"])
         end
     elseif command == "add" then
         TW:AddManual()
@@ -514,13 +515,13 @@ SlashCmdList["TANKWATCH"] = function(input)
         TW:ClearManual()
     elseif command == "mt" then
         TW:Set("useMainTank", not TW.db.useMainTank)
-        TW:Print("Quelle Main-Tank-Zuweisung: " .. OnOff(TW.db.useMainTank))
+        TW:Print(Loc["Quelle Main-Tank-Zuweisung: "] .. OnOff(TW.db.useMainTank))
     elseif command == "role" or command == "rolle" then
         TW:Set("useRole", not TW.db.useRole)
-        TW:Print("Quelle Gruppenrolle Tank: " .. OnOff(TW.db.useRole))
+        TW:Print(Loc["Quelle Gruppenrolle Tank: "] .. OnOff(TW.db.useRole))
     elseif command == "reset" then
         TW:ResetPosition()
-        TW:Print("Position und Größe zurückgesetzt.")
+        TW:Print(Loc["Position und Größe zurückgesetzt."])
     else
         PrintHelp()
     end

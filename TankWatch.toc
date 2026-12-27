@@ -1,14 +1,19 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: TankWatch
-## Notes: Zeigt alle Tanks der Gruppe als schlanke Leiste mit Buffs und Debuffs.
+## Notes: Show all tanks in the group as slim bars, including buffs and debuffs.
+## Notes-deDE: Zeigt alle Tanks der Gruppe als schlanke Leiste mit Buffs und Debuffs.
 ## Author: KieReich
-## Version: 1.2.0
+## Version: 1.2.1
+## IconTexture: Interface\RaidFrame\UI-RAIDFRAME-MAINTANK
+## Category: Unit Frames
+## Category-deDE: Einheitenfenster
 ## SavedVariablesPerCharacter: TankWatchDB
 
 # Hinweis: Die Interface-Zahl oben muss zum Client passen.
 # Ingame pruefen mit:  /dump select(4, GetBuildInfo())
 # Zeigt der Befehl eine andere Zahl als 16001, diese hier eintragen.
 
+Locales.lua
 Core.lua
 Auras.lua
 Frames.lua
